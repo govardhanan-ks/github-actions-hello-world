@@ -1,0 +1,38 @@
+name: Multi-Job Hello World
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  job1-simple-hello:
+    name: Simple Hello World
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say Hello World
+        run: echo "Hello World from Job 1!"
+      
+      - name: Display timestamp
+        run: |
+          echo "Current date and time: $(date)"
+          echo "Job completed successfully!"
+
+  job2-makefile-hello:
+    name: Hello World using Makefile
+    runs-on: ubuntu-latest
+    needs: job1-simple-hello  # This job runs after job1 completes
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Display Makefile contents
+        run: cat Makefile
+      
+      - name: Run make hello
+        run: make hello
+      
+      - name: Show completion message
+        run: echo "Job 2 completed using Makefile!"
